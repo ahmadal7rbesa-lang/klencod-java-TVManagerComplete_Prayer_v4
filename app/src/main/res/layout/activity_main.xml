@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 1. مواقيت الصلاة المحدّثة مع العد التنازلي -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tvCityTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="مواقيت الصلاة - القصيم (بريدة)"
+                    android:textColor="#58A6FF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnRefreshPrayer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="تحديث"
+                    android:textSize="12sp"
+                    android:backgroundTint="#238636"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnCityBuraidah"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="القصيم"
+                    android:textSize="12sp"
+                    android:backgroundTint="#1F6FEB"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnCityRiyadh"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="الرياض"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnCityMakkah"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="مكة"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNextPrayer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الصلاة القادمة: جاري الحساب..."
+                android:textColor="#F2CC60"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvPrayerTimes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="جاري جلب المواقيت..."
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- 2. الاتصال والكتابة السريعة بدون ريموت -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الكتابة السريعة للتلفزيون (بدون ريموت)"
+                android:textColor="#58A6FF"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+                <EditText
+                    android:id="@+id/etTvIp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="عنوان IP التلفزيون (مثال: 192.168.1.15)"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8B949E"
+                    android:inputType="phone"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnTestConnection"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:text="فحص اتصال"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etTextToSend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="اكتب أو الصق النص هنا (عربي أو إنجليزي)..."
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8B949E"
+                android:minLines="2"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnSearchAndWrite"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="بحث + كتابة"
+                    android:backgroundTint="#238636"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnSendText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="إرسال نص"
+                    android:backgroundTint="#1F6FEB"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnSendArabic"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="عربي / نسخ"
+                    android:backgroundTint="#8957E5"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnClearText"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:text="مسح خانة الكتابة"
+                android:textSize="12sp"
+                android:backgroundTint="#21262D"
+                android:textColor="#C9D1D9" />
+        </LinearLayout>
+
+        <!-- 3. إدارة التلفزيون: إيقاف الخلفية + الواجهة الأخف + مواقيت الصلاة على الشاشة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="إيقاف الخلفية والواجهة الأخف للتلفزيون"
+                android:textColor="#58A6FF"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnStopBackground"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="إيقاف تطبيقات الخلفية"
+                    android:textSize="12sp"
+                    android:backgroundTint="#DA3633"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnCleanTv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="تنظيف الرام والكاش"
+                    android:textSize="12sp"
+                    android:backgroundTint="#9E6A03"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnLightLauncher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="تفعيل الواجهة الأخف"
+                    android:textSize="12sp"
+                    android:backgroundTint="#1F6FEB"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnRestoreLauncher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="استعادة واجهة التلفزيون"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnShowPrayerOnTv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="إظهار مواقيت الصلاة على شاشة التلفزيون"
+                android:textSize="13sp"
+                android:backgroundTint="#238636"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- 4. لوحة الريموت والتحكم -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161B22"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الريموت والتحكم السريع"
+                android:textColor="#58A6FF"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="6dp">
+
+                <Button
+                    android:id="@+id/btnUp"
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"
+                    android:text="▲"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="6dp">
+
+                <Button
+                    android:id="@+id/btnLeft"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="◀"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnOk"
+                    android:layout_width="95dp"
+                    android:layout_height="wrap_content"
+                    android:text="موافق"
+                    android:backgroundTint="#1F6FEB"
+                    android:textColor="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btnRight"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="▶"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnDown"
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"
+                    android:text="▼"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnBack"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="رجوع"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnHome"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="الرئيسية"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnBackspace"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="مسح"
+                    android:textSize="12sp"
+                    android:backgroundTint="#DA3633"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnVolDown"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="صوت -"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnVolUp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="صوت +"
+                    android:textSize="12sp"
+                    android:backgroundTint="#30363D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnOpenYouTube"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="يوتيوب"
+                    android:textSize="12sp"
+                    android:backgroundTint="#21262D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp" />
+
+                <Button
+                    android:id="@+id/btnOpenSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="الإعدادات"
+                    android:textSize="12sp"
+                    android:backgroundTint="#21262D"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الحالة: جاهز"
+                android:textColor="#8B949E"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
